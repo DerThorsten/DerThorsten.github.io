@@ -61,9 +61,10 @@ TECH = [("C++", "red"), ("Python", "blue"), ("WebAssembly", "ink"), ("Emscripten
 
 # Link buttons under the intro. `icon`: linkedin | scholar | github | tile.
 LINKS = [
+    {"text": "Website & CV", "url": "https://derthorsten.github.io", "icon": "tile", "color": "red"},
     {"text": "LinkedIn", "url": "https://www.linkedin.com/in/thorsten-beier-95b121189/", "icon": "linkedin", "color": "blue"},
-    {"text": "Google Scholar", "url": "https://scholar.google.com/citations?user=zoHhaQ4AAAAJ", "icon": "scholar", "color": "red"},
-    {"text": "emscripten-forge", "url": "https://emscripten-forge.org", "icon": "tile", "color": "yellow"},
+    {"text": "Google Scholar", "url": "https://scholar.google.com/citations?user=zoHhaQ4AAAAJ", "icon": "scholar", "color": "yellow"},
+    {"text": "emscripten-forge", "url": "https://emscripten-forge.org", "icon": "tile", "color": "red"},
 ]
 
 # The career card, newest first: (title, organisation, start, end); end None = ongoing.

@@ -1,5 +1,5 @@
-// The theme (light/dark): ?theme=… in the URL, then the saved choice, then the system
-// setting. The current value lives on <html data-theme>.
+// The theme (light/dark): ?theme=… in the URL, then the saved choice, otherwise light.
+// The current value lives on <html data-theme>.
 
 const THEMES = ['light', 'dark'];
 
@@ -10,7 +10,7 @@ function load() {
     const saved = localStorage.getItem('pref-theme');
     if (THEMES.includes(saved)) return saved;
   } catch { /* storage unavailable */ }
-  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'light';
 }
 
 let current = load();
