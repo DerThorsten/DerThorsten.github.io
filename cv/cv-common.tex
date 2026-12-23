@@ -1,0 +1,82 @@
+%!TEX TS-program = lualatex
+% Shared preamble and document body for the bilingual CV, based on Awesome-CV
+% (https://github.com/posquit0/Awesome-CV, class vendored in awesome-cv/).
+% Do not compile this file directly. Use cv-en.tex or cv-de.tex, which set
+% \ifgerman before including it.
+
+\documentclass[11pt,a4paper]{awesome-cv}
+
+% --- Language ---------------------------------------------------------------
+\ifgerman
+  \usepackage[english,main=ngerman]{babel}
+\else
+  \usepackage[ngerman,main=english]{babel}
+\fi
+
+% \tr{English text}{German text}: picks the text for the current language.
+\newcommand{\tr}[2]{\ifgerman#2\else#1\fi}
+
+% --- Layout and look ---------------------------------------------------------
+\geometry{left=1.6cm, top=1.2cm, right=1.6cm, bottom=1.6cm, footskip=.6cm}
+% The look, matching the website (colours and fonts: style.tex).
+\input{style}
+
+% --- Bibliography -----------------------------------------------------------
+% Bibliography strings ("and"/"und", "pp."/"S.", quotes) follow the babel language.
+\usepackage[autostyle]{csquotes}
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=ydnt,       % newest first
+  sortcites=true,     % [18, 19] rather than [19, 18]
+  defernumbers=true,  % continuous numbering across filtered sections
+  maxbibnames=99,
+  giveninits=true,
+  doi=false,          % DOIs stay in the .bib but are not printed
+  url=false,
+  isbn=false,
+  eprint=true,
+]{biblatex}
+\addbibresource{bib/publications.bib}
+
+% Page ranges stay in the .bib but are not printed in the CV.
+\AtEveryBibitem{\clearfield{pages}}
+
+% Papers with the keyword "oral" get a marker at the end of their entry.
+\renewbibmacro*{finentry}{%
+  \ifkeyword{oral}
+    {\setunit{\addperiod\space}\printtext{\textbf{\tr{Oral presentation}{Oral-Präsentation}}}}
+    {}%
+  \finentry}
+
+\usepackage{needspace}
+
+% Match the Awesome-CV body text.
+\renewcommand*{\bibfont}{\paragraphstyle}
+\urlstyle{same}  % DOIs and arXiv ids in body font, not monospace
+
+% Print my own name in bold in every author list.
+\newcommand*{\boldifme}[1]{\ifdefstring{\namepartfamily}{Beier}{\textbf{#1}}{#1}}
+\renewcommand*{\mkbibnamefamily}[1]{\boldifme{#1}}
+\renewcommand*{\mkbibnamegiven}[1]{\boldifme{#1}}
+
+% --- Personal information ---------------------------------------------------
+\input{content/personal}
+
+% ===========================================================================
+\begin{document}
+
+\makecvheader[L]
+\cornermark
+\makecvfooter
+  {\today}
+  {\cvfullname~~~·~~~\tr{Curriculum Vitae}{Lebenslauf}}
+  {\thepage}
+
+\input{content/profile}
+\input{content/experience}
+\input{content/education}
+\input{content/skills}
+\input{content/publications}
+
+\end{document}

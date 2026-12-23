@@ -1,0 +1,26 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Downloaded papers and extracted figures (copyrighted)
+papers/
+
+# The GitHub profile README: generated (pixi run github-profile), but its own repository
+# (DerThorsten/DerThorsten), so not tracked here.
+github-profile/
+
+**/__pycache__/**
+
+# Scratch space for picture candidates. The chosen pictures live in site/src/images/.
+/images/
+
+# Local notes and settings for Claude
+CLAUDE.md
+.claude/
+
+# The pixi environment (pixi.lock is tracked)
+.pixi/

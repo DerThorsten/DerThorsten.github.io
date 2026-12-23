@@ -1,0 +1,13 @@
+% Start the section on a new page unless the heading and first entries fit.
+\Needspace{12\baselineskip}
+\cvsection{\tr{Selected Publications}{Ausgewählte Publikationen}}
+
+\begin{cvparagraph}
+\tr{Google Scholar (November 2026): 4,324 citations, h-index 14.}
+   {Google Scholar (November 2026): 4.324 Zitationen, h-Index 14.}
+\end{cvparagraph}
+
+% One list, newest first. To drop an entry from the CV without deleting it
+% from the .bib, add the keyword "cv-exclude" to it (and don't \cite it).
+\nocite{*}
+\printbibliography[notkeyword=cv-exclude, heading=none]

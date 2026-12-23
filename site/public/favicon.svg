@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<!-- Four tiles like the site's tile bands: quarter circle, dot, half circle, triangle. -->
+<rect width="32" height="32" fill="#f3efe4"/>
+<path d="M16,16H0A16,16 0 0 1 16,0Z" fill="#d7381f"/>
+<rect x="16" width="16" height="16" fill="#151515"/>
+<circle cx="24" cy="8" r="4.5" fill="#f1b51c"/>
+<rect y="16" width="16" height="16" fill="#f1b51c"/>
+<path d="M0,32A8,8 0 0 1 16,32Z" fill="#1c4f9c"/>
+<path d="M16,16H32V32Z" fill="#1c4f9c"/>
+<rect x="0.75" y="0.75" width="30.5" height="30.5" fill="none" stroke="#151515" stroke-width="1.5"/>
+</svg>

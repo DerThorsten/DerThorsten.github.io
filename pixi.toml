@@ -1,0 +1,40 @@
+# Builds the CV (PDF, English and German), the website and the GitHub profile.
+#
+#   pixi run cv               the LaTeX CV (cv/build/cv-en.pdf, cv-de.pdf)
+#   pixi run site             the website (site/dist), including the CV PDFs
+#                             (CI runs its parts: cv-copy and site-build, see .github/workflows)
+#   pixi run dev              the website's dev server
+#   pixi run dev-lan          the same, reachable from phones/tablets in the local network
+#   pixi run github-stats     refresh the GitHub numbers (tools/github_stats.json)
+#   pixi run github-profile   the GitHub profile README with its images (github-profile/)
+#   pixi run clean            remove build output
+#
+# Everything is written by hand: the CV's text in cv/content/*.tex, the website's
+# content in site/src/content/*.js (and site/index.html), the colours in
+# cv/style.tex and site/src/styles/tokens.css. Only the GitHub profile is generated.
+#
+# Outside requirement: TeX Live (or MacTeX) with LuaLaTeX, latexmk and biber, for `cv`
+# and `site`. A plain `latexmk` in cv/ also works without pixi.
+
+[workspace]
+name = "portfolio"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+jinja2 = "*"       # tools/github_profile.py
+fonttools = "*"    # ... font subsets in its images
+nodejs = "22.*"
+
+[tasks]
+cv = { cmd = "latexmk", cwd = "cv" }
+cv-copy = { cmd = "mkdir -p site/public/cv && cp cv/build/cv-en.pdf site/public/cv/thorsten-beier-cv-en.pdf && cp cv/build/cv-de.pdf site/public/cv/thorsten-beier-cv-de.pdf" }
+site-deps = { cmd = "npm install --no-audit --no-fund", cwd = "site", inputs = ["site/package.json", "site/package-lock.json"] }
+site-build = { cmd = "npm run build", cwd = "site", depends-on = ["site-deps"] }
+site = { depends-on = ["cv", "cv-copy", "site-build"] }
+dev = { cmd = "npm run dev", cwd = "site", depends-on = ["site-deps"] }
+dev-lan = { cmd = "npm run dev -- --host", cwd = "site", depends-on = ["site-deps"] }
+github-stats = "python -I tools/github_profile.py --fetch"
+github-profile = "python -I tools/github_profile.py"
+clean = "rm -rf cv/build site/dist site/public/cv"

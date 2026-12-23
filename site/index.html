@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dr. Thorsten Beier · Technical Director · Software Architect</title>
+    <meta name="description" content="Dr. Thorsten Beier: technical director and senior software architect." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  </head>
+  <body>
+    <a id="top"></a>
+    <header class="top">
+      <div class="brand"><a href="#top" class="brand-name">Dr. Thorsten Beier</a></div>
+      <nav class="nav">
+        <a href="#featured">Featured work</a>
+        <a href="#career">Career</a>
+        <a href="#education">Education</a>
+      </nav>
+      <div class="switches">
+        <div id="theme-switch" class="switch" role="group" aria-label="Light or dark">
+          <button type="button" data-theme="light">Light</button>
+          <button type="button" data-theme="dark">Dark</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div id="tile-band-top" class="tile-band" aria-hidden="true"></div>
+      <section class="hero">
+        <div id="bubbles" class="bubbles" aria-hidden="true"></div>
+        <div id="bubble-tip" class="bubble-tip" hidden></div>
+        <div id="hero-text" class="hero-text">
+          <!-- The non-breaking space keeps "Dr. Thorsten" on one line. -->
+          <h1 class="hero-name">Dr.&nbsp;Thorsten Beier</h1>
+          <p class="hero-headline">Technical Director · Software Architect</p>
+          <p class="hero-about">
+            Technical director and senior software architect with a background in physics and a
+            PhD in computer science. I solve problems.
+          </p>
+          <p class="hero-links">
+            <a class="button primary" href="cv/thorsten-beier-cv-en.pdf">CV (PDF)</a>
+            <a class="button" href="cv/thorsten-beier-cv-de.pdf">Lebenslauf (PDF)</a>
+            <a class="button" href="https://github.com/DerThorsten" target="_blank" rel="noopener">GitHub<span class="ext" aria-hidden="true"> ↗</span></a>
+            <a class="button" href="https://scholar.google.com/citations?user=zoHhaQ4AAAAJ" target="_blank" rel="noopener">Google Scholar<span class="ext" aria-hidden="true"> ↗</span></a>
+            <a class="button" href="https://www.linkedin.com/in/thorsten-beier-95b121189/" target="_blank" rel="noopener">LinkedIn<span class="ext" aria-hidden="true"> ↗</span></a>
+            <a class="button" href="mailto:derthorstenbeier@gmail.com">E-mail</a>
+          </p>
+        </div>
+      </section>
+
+      <div id="tile-band-mid" class="tile-band" aria-hidden="true"></div>
+
+      <section id="featured" class="block">
+        <h2>Featured work</h2>
+        <ol id="featured-cards" class="features"></ol>
+      </section>
+
+      <div id="tile-band-featured" class="tile-band" aria-hidden="true"></div>
+
+      <section id="career" class="block">
+        <h2>Career</h2>
+        <ol id="career-list" class="timeline"></ol>
+      </section>
+
+      <section id="education" class="block">
+        <h2>Education</h2>
+        <ol id="education-list" class="timeline"></ol>
+      </section>
+    </main>
+
+    <div id="tile-band-bottom" class="tile-band tile-band-bottom" aria-hidden="true"></div>
+    <footer class="foot">
+      <p>© Dr. Thorsten Beier · Physics by Box2D compiled to WebAssembly.</p>
+    </footer>
+
+    <dialog id="detail" class="dialog">
+      <button type="button" class="dialog-close" aria-label="Close">×</button>
+      <div class="dialog-body"></div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

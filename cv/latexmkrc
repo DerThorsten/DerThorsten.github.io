@@ -1,0 +1,7 @@
+# Awesome-CV requires LuaLaTeX. Run latexmk from this directory (or `pixi run cv` from the root).
+$pdf_mode = 4;
+$lualatex = 'lualatex -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
+$out_dir = 'build';
+# Let LaTeX find the vendored class.
+ensure_path('TEXINPUTS', './awesome-cv//');
+@default_files = ('cv-en.tex', 'cv-de.tex');

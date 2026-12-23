@@ -1,0 +1,75 @@
+/* Colours and fonts of the site, light and dark. The CV uses the light colours (cv/design.tex). */
+
+:root {
+  --font: 'Jost Variable', Futura, 'Avenir Next', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-size: 18px;
+  --radius: 0;
+  --rule: 3px;
+  --max: 1120px;
+  --red: #d7381f;
+  --blue: #1c4f9c;
+  --yellow: #f1b51c;
+  --bg: #f3efe4;
+  --surface: #f3efe4;
+  --surface-2: #e8e2d2;
+  --text: #151515;
+  --muted: #55524b;
+  --border: #151515;
+  --accent: #d7381f;
+  --accent-text: #ffffff;
+  --shadow: none;
+  --kind-publications: #1c4f9c;
+  --on-kind-publications: #ffffff;
+  --second-kind-publications: #d7381f;
+  --shape-publications: circle(50%);
+  --kind-software: #d7381f;
+  --on-kind-software: #ffffff;
+  --second-kind-software: #f1b51c;
+  --shape-software: inset(0);
+  --kind-blog: #f1b51c;
+  --on-kind-blog: #151515;
+  --second-kind-blog: #1c4f9c;
+  --shape-blog: polygon(50% 0, 100% 100%, 0 100%);
+  --kind-talks: #151515;
+  --on-kind-talks: #f3efe4;
+  --second-kind-talks: #d7381f;
+  --shape-talks: polygon(0 0, 100% 50%, 0 100%);
+  --kind-employment: #151515;
+  --kind-education: #151515;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --red: #e2553e;
+  --blue: #5a88d6;
+  --yellow: #f1b51c;
+  --bg: #161616;
+  --surface: #161616;
+  --surface-2: #232323;
+  --text: #efeadf;
+  --muted: #a8a397;
+  --border: #efeadf;
+  --accent: #e2553e;
+  --accent-text: #ffffff;
+  --shadow: none;
+  --kind-publications: #5a88d6;
+  --on-kind-publications: #ffffff;
+  --second-kind-publications: #e2553e;
+  --shape-publications: circle(50%);
+  --kind-software: #e2553e;
+  --on-kind-software: #ffffff;
+  --second-kind-software: #f1b51c;
+  --shape-software: inset(0);
+  --kind-blog: #f1b51c;
+  --on-kind-blog: #151515;
+  --second-kind-blog: #5a88d6;
+  --shape-blog: polygon(50% 0, 100% 100%, 0 100%);
+  --kind-talks: #efeadf;
+  --on-kind-talks: #161616;
+  --second-kind-talks: #e2553e;
+  --shape-talks: polygon(0 0, 100% 50%, 0 100%);
+  --kind-employment: #efeadf;
+  --kind-education: #efeadf;
+  color-scheme: dark;
+}

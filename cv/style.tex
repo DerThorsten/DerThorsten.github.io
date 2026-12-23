@@ -1,0 +1,136 @@
+% The look of the CV, matching the website: Jost, black ink on warm paper,
+% flat red/blue/yellow accents, square shapes, thick black rules, uppercase
+% headings, and never a colour change inside a word.
+% Loaded by cv-common.tex after the Awesome-CV class; it only overrides the class's look.
+
+% --- Colours: the website's light theme (site/src/styles/tokens.css) -------------
+\definecolor{bhpaper}{HTML}{F3EFE4}
+\definecolor{bhpaperC}{HTML}{D6CFBC}
+\definecolor{bhink}{HTML}{151515}
+\definecolor{bhmuted}{HTML}{55524B}
+\definecolor{bhfaint}{HTML}{8A8578}
+\definecolor{bhred}{HTML}{D7381F}
+\definecolor{bhblue}{HTML}{1C4F9C}
+\definecolor{bhyellow}{HTML}{F1B51C}
+\colorlet{bhaccent}{bhred}
+\newcommand*{\bhfontname}{Jost}
+
+% --- Fonts: Jost (fonts/, SIL Open Font License) ------------------------------
+\setmainfont{\bhfontname}[
+  Path = fonts/,
+  Extension = .otf,
+  UprightFont = *-400-Book,
+  ItalicFont = *-400-BookItalic,
+  BoldFont = *-700-Bold,
+  BoldItalicFont = *-700-BoldItalic,
+  FontFace = {l}{n}{*-400-Book},
+  FontFace = {l}{it}{*-400-BookItalic},
+  FontFace = {m}{n}{*-500-Medium},
+  FontFace = {m}{it}{*-500-MediumItalic},
+  FontFace = {sb}{n}{*-600-Semi},
+]
+\setsansfont{\bhfontname}[
+  Path = fonts/,
+  Extension = .otf,
+  UprightFont = *-400-Book,
+  ItalicFont = *-400-BookItalic,
+  BoldFont = *-700-Bold,
+  BoldItalicFont = *-700-BoldItalic,
+  FontFace = {l}{n}{*-400-Book},
+  FontFace = {l}{it}{*-400-BookItalic},
+  FontFace = {m}{n}{*-500-Medium},
+  FontFace = {m}{it}{*-500-MediumItalic},
+  FontFace = {sb}{n}{*-600-Semi},
+]
+\renewcommand*{\headerfont}{\sffamily}
+\renewcommand*{\headerfontlight}{\sffamily}
+\renewcommand*{\footerfont}{\sffamily}
+\renewcommand*{\bodyfont}{\sffamily}
+\renewcommand*{\bodyfontlight}{\sffamily}
+% Uppercase labels with a little tracking, like the website's small caps labels.
+\newcommand*{\bhlabel}[1]{{\addfontfeatures{LetterSpace=8}\MakeUppercase{#1}}}
+
+% Equal spaces after full stops, as on the website ("Dr. Ullrich", "Fred A. Hamprecht"
+% would otherwise get a sentence-end space).
+\frenchspacing
+
+% --- Colours --------------------------------------------------------------------
+\pagecolor{bhpaper}
+\colorlet{text}{bhink}
+\colorlet{darktext}{bhink}
+\colorlet{graytext}{bhmuted}
+\colorlet{lighttext}{bhfaint}
+\colorlet{sectiondivider}{bhink}
+\colorlet{awesome}{bhaccent}
+\setbool{acvSectionColorHighlight}{false}
+
+% --- Header -----------------------------------------------------------------------
+% Name in one colour, uppercase bold; headline with a red bar in front of it.
+\renewcommand{\acvHeaderNameDelim}{\space}
+\renewcommand*{\headerfirstnamestyle}[1]{{\fontsize{34pt}{1em}\bfseries\color{bhink}\MakeUppercase{#1}}}
+\renewcommand*{\headerlastnamestyle}[1]{{\fontsize{34pt}{1em}\bfseries\color{bhink}\MakeUppercase{#1}}}
+\renewcommand*{\headerpositionstyle}[1]{%
+  {\color{bhred}\rule[-0.35ex]{3pt}{1.9ex}}\hspace{6pt}%
+  {\fontsize{8.5pt}{1em}\bfseries\color{bhink}\bhlabel{#1}}}
+\renewcommand*{\headersocialstyle}[1]{{\fontsize{8pt}{1em}\color{bhink} #1}}
+\renewcommand*{\acvHeaderSocialSep}{\quad{\color{bhfaint}/}\quad}
+\renewcommand*{\headeraddressstyle}[1]{{\fontsize{8pt}{1em}\color{bhmuted} #1}}
+
+% A small composition in the top right corner of the first page: a 5x5 grid of
+% faint dots, four of them larger: red, blue, yellow and black.
+% Its right edge is flush with the text (right margin 1.6cm, see \geometry in
+% cv-common.tex), its top with the top margin.
+\newcommand*{\cornermark}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \def\gap{0.45}% distance between the dots in cm
+    \begin{scope}[shift={([xshift=-3.73cm, yshift=-1.32cm]current page.north east)}]
+      \foreach \i in {0,...,4} \foreach \j in {0,...,4}
+        \fill[bhpaperC] (0.15+\gap*\i, -0.15-\gap*\j) circle (0.11);
+      \fill[bhred]    (0.15+\gap*1, -0.15-\gap*1) circle (0.18);
+      \fill[bhblue]   (0.15+\gap*3, -0.15-\gap*2) circle (0.18);
+      \fill[bhyellow] (0.15+\gap*2, -0.15-\gap*4) circle (0.18);
+      \fill[bhink]    (0.15+\gap*4, -0.15-\gap*0) circle (0.18);
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+% --- Sections: thick black rule above an uppercase title ----------------------
+\renewcommand*{\sectionstyle}[1]{{\fontsize{14pt}{1em}\bfseries\color{bhink}\bhlabel{#1}}}
+\renewcommand{\cvsection}[1]{%
+  \par\Needspace{8\baselineskip}% never leave a title alone at the bottom of a page
+  \vspace{\acvSectionTopSkip}%
+  {\color{bhink}\rule{\textwidth}{1.6pt}}\par\nobreak
+  \vspace{2.2mm}%
+  \sectionstyle{#1}%
+  \phantomsection
+  \par\nobreak\vspace{1mm}%
+}
+
+% --- Entries ----------------------------------------------------------------------
+\renewcommand*{\entrytitlestyle}[1]{{\fontsize{10.5pt}{1em}\bfseries\color{bhink} #1}}
+\renewcommand*{\entrypositionstyle}[1]{{\fontsize{8pt}{1em}\color{bhmuted}\bhlabel{#1}}}
+\renewcommand*{\entrydatestyle}[1]{{\fontsize{8.5pt}{1em}\bfseries\color{bhink} #1}}
+\renewcommand*{\entrylocationstyle}[1]{{\fontsize{8.5pt}{1em}\color{bhmuted} #1}}
+\renewcommand*{\descriptionstyle}[1]{{\fontsize{9.2pt}{1.25em}\color{bhink} #1}}
+\renewcommand*{\paragraphstyle}{\fontsize{9.6pt}{1.3em}\upshape\color{bhink}}
+\renewcommand*{\skilltypestyle}[1]{{\fontsize{8pt}{1em}\bfseries\color{bhmuted}\bhlabel{#1}}}
+\renewcommand*{\skillsetstyle}[1]{{\fontsize{9.6pt}{1.3em}\color{bhink} #1}}
+\renewcommand*{\footerstyle}[1]{{\fontsize{7.5pt}{1em}\color{bhmuted}\bhlabel{#1}}}
+
+% List items: small red squares instead of bullets.
+\renewenvironment{cvitems}{%
+  \vspace{-4.0mm}
+  \begin{justify}
+  \fontsize{9.6pt}{1.3em}\selectfont\color{bhink}% one size for all text in the items
+  \begin{itemize}[leftmargin=2.2ex, nosep, noitemsep, label={\raisebox{0.28ex}{\color{bhred}\rule{0.5ex}{0.5ex}}}]
+    \setlength{\parskip}{1pt}
+}{%
+  \end{itemize}
+  \end{justify}
+  \vspace{1.0mm}
+}
+
+% Links: same colour as the text; the underline-free look of the website.
+\hypersetup{colorlinks=true, linkcolor=bhink, urlcolor=bhink, citecolor=bhink}
+% Links inside the text stand out in blue.
+\newcommand*{\textlink}[2]{{\hypersetup{urlcolor=bhblue}\href{#1}{#2}}}
